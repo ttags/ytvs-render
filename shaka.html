@@ -165,13 +165,14 @@
   }
 
   /* Laptop & Desktop sizing (Matte-black broadcast bug with red left accent) */
+/* Laptop & Desktop sizing (mobile unchanged) */
   @media (min-width: 768px) and (min-height: 440px) {
     #live-indicator {
-      top: calc(var(--vy) + var(--vh) * 0.045);
-      right: calc(var(--vx) + var(--vw) * 0.018);
-      width: clamp(110px, calc(var(--vw) * 0.165), 260px);
-      height: clamp(44px, calc(var(--vh) * 0.138), 112px);
-      background: #0b0d10;
+      top: calc(var(--vy) + var(--vh) * 0.065);
+      right: calc(var(--vx) + var(--vw) * 0.028);
+      width: clamp(110px, calc(var(--vw) * 0.14), 260px);
+      height: clamp(44px, calc(var(--vh) * 0.09), 112px);
+      background: #cc0000;
       border-radius: 0px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
       font-size: clamp(15px, calc(var(--vh) * 0.032), 24px);
