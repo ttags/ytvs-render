@@ -164,13 +164,31 @@
     transform: scale(0.94);
   }
 
-  /* Laptop & Desktop sizing (mobile unchanged) */
+  /* Laptop & Desktop sizing (Zero-GPU faux-frosted smoked glass + compact red badge) */
   @media (min-width: 768px) and (min-height: 440px) {
     #live-indicator {
       top: calc(var(--vy) + var(--vh) * 0.045);
-      width: clamp(92px, calc(var(--vw) * 0.15), 240px);
-      height: clamp(38px, calc(var(--vh) * 0.115), 96px);
-      font-size: clamp(14px, calc(var(--vh) * 0.032), 24px);
+      right: calc(var(--vx) + var(--vw) * 0.024);
+      width: clamp(92px, calc(var(--vw) * 0.135), 215px);
+      height: clamp(42px, calc(var(--vh) * 0.138), 112px);
+      background: linear-gradient(
+        135deg,
+        rgba(32, 37, 46, 0.90) 0%,
+        rgba(12, 14, 18, 0.95) 100%
+      );
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 4px 12px rgba(0, 0, 0, 0.45);
+      border-radius: 4px;
+    }
+
+    #live-indicator span {
+      background: #e50214;
+      padding: 0.32em 0.68em;
+      border-radius: 2px;
+      font-size: clamp(13px, calc(var(--vh) * 0.028), 21px);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     }
   }
 
