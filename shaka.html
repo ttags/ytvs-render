@@ -52,17 +52,17 @@
 /* Bottom-center Google search callout (locked to rendered 16:9 frame) */
   #overlay-text {
     position: absolute;
-    bottom: max(48px, calc(var(--vy) + clamp(10px, calc(var(--vh) * 0.035), 24px)));
+    bottom: calc(var(--vy) + clamp(6px, calc(var(--vh) * 0.015), 14px));
     left: 50%;
     transform: translateX(-50%);
     max-width: calc(var(--vw) * 0.92);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    color: rgba(255, 255, 255, 0.72);
-    font-size: clamp(10px, calc(var(--vw) * 0.022), 16px);
-    font-weight: 700;
-    text-shadow: 0 1px 3px rgba(0,0,0,0.95), 0 0 6px rgba(0,0,0,0.7);
+    color: rgba(255, 255, 255, 0.48);
+    font-size: clamp(9px, calc(var(--vw) * 0.017), 13px);
+    font-weight: 500;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
     z-index: 10;
     pointer-events: none;
     user-select: none;
@@ -168,9 +168,9 @@
   @media (min-width: 768px) and (min-height: 440px) {
     #live-indicator {
       top: calc(var(--vy) + var(--vh) * 0.045);
-      width: clamp(92px, calc(var(--vw) * 0.085), 140px);
-      height: clamp(36px, calc(var(--vh) * 0.052), 46px);
-      font-size: clamp(14px, calc(var(--vh) * 0.025), 20px);
+      width: clamp(92px, calc(var(--vw) * 0.15), 240px);
+      height: clamp(38px, calc(var(--vh) * 0.115), 96px);
+      font-size: clamp(14px, calc(var(--vh) * 0.032), 24px);
     }
   }
 
