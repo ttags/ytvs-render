@@ -22,6 +22,10 @@
   }
 
   .shaka-video-container {
+    --vx: 0px;
+    --vy: 0px;
+    --vw: 100vw;
+    --vh: 100vh;
     position: absolute;
     inset: 0;
     width: 100%;
@@ -45,66 +49,62 @@
   }
 
 
-/* Bottom-center overlay text */
+/* Bottom-center Google search callout (locked to rendered 16:9 frame) */
   #overlay-text {
     position: absolute;
-    bottom: 5%;
+    bottom: var(--vy);
     left: 50%;
     transform: translateX(-50%);
-    color: rgba(255, 255, 255, 0.7);
-    font-size: 1.5vw;
-    font-weight: 600;
-    text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    box-sizing: border-box;
+    max-width: calc(var(--vw) * 0.95);
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: rgba(0, 0, 0, 0.15);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: clamp(10.5px, calc(var(--vw) * 0.014), 16px);
+    font-weight: 500;
     z-index: 10;
     pointer-events: none;
-    font-family: sans-serif;
-    letter-spacing: 0.1em;
-  }
-
-  @media (max-width: 600px) {
-    #overlay-text {
-      font-size: 16px;
-      bottom: 8%;
-    }
+    user-select: none;
+    font-family: system-ui, -apple-system, sans-serif;
+    letter-spacing: 0.01em;
   }
 
   #click-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.45);
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.45) 0%, rgba(0, 0, 0, 0.78) 100%);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   z-index: 26;
   cursor: pointer;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
 }
-
 #click-overlay.hidden {
   opacity: 0;
   pointer-events: none;
 }
-
 .play-btn {
-  width: 90px;
-  height: 90px;
-  background: #ffffff;
+  width: 68px;
+  height: 68px;
+  background: #22c55e;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  transition: transform 0.15s ease;
 }
-
-.play-text {
-  margin-top: 16px;
-  color: #fff;
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.8px;
-  opacity: 0.9;
-  font-family: sans-serif;
+#click-overlay:active .play-btn {
+  transform: scale(0.93);
+}
+@media (max-height: 200px) {
+  .play-btn { width: 46px; height: 46px; }
+  .play-btn svg { width: 16px; height: 18px; }
 }
 
 /* Error Status Overlay */
@@ -128,46 +128,72 @@
   #status-overlay h2 {
     font-size: 20px;
     margin-bottom: 10px;
-    color: #ff3b30;
+    color: #FFF;
   }
   #status-overlay p {
     font-size: 14px;
     color: #ccc;
   }
 
-  /* Live Tracking Badge Indicator */
+  /* Top-Right Brand Badge (locked to rendered 16:9 video frame) */
   #live-indicator {
     position: absolute;
-    top: 20px;
-    right: 20px;
-    z-index: 9999;
-    display: none;
-    align-items: center;
-    gap: 6px;
-    background: rgba(0, 0, 0, 0.6);
-    padding: 6px 12px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-family: sans-serif;
-    font-size: 12px;
-    font-weight: bold;
-    color: #fff;
-    letter-spacing: 0.5px;
-  }
-  #live-indicator.visible {
+    top: calc(var(--vy) + var(--vh) * 0.05);
+    right: calc(var(--vx) + var(--vw) * 0.024);
+    width: clamp(72px, calc(var(--vw) * 0.145), 260px);
+    height: clamp(36px, calc(var(--vh) * 0.105), 98px);
+    box-sizing: border-box;
+    padding: 0 6px;
+    z-index: 15;
     display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    overflow: hidden;
+    background: #e50214;
+    border-radius: 0;
+    cursor: pointer;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(12px, calc(var(--vh) * 0.052), 32px);
+    font-weight: 900;
+    line-height: 1;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    user-select: none;
+    transition: transform 0.12s ease, opacity 0.2s ease;
   }
-  #live-indicator .dot {
-    width: 8px;
-    height: 8px;
-    background: #ff3b30;
-    border-radius: 50%;
+  #live-indicator:active {
+    transform: scale(0.94);
   }
-  #live-indicator.behind .dot {
-    background: #8e8e93;
+
+  /* Laptop & Desktop sizing (Matte-black broadcast bug with red left accent) */
+/* Laptop & Desktop sizing (mobile unchanged) */
+  @media (min-width: 768px) and (min-height: 440px) {
+    #live-indicator {
+      top: calc(var(--vy) + var(--vh) * 0.065);
+      right: calc(var(--vx) + var(--vw) * 0.028);
+      width: clamp(110px, calc(var(--vw) * 0.14), 260px);
+      height: clamp(44px, calc(var(--vh) * 0.09), 112px);
+      background: #cc0000;
+      border-radius: 0px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      font-size: clamp(15px, calc(var(--vh) * 0.032), 24px);
+    }
   }
-  #live-indicator.behind {
-    opacity: 0.8;
+
+  /* Compact sizing when wrapper shrinks video to 155px for Live Chat */
+  @media (max-height: 200px) {
+    #overlay-text {
+      display: none;
+    }
+    #live-indicator {
+      top: calc(var(--vy) + var(--vh) * 0.055);
+      right: calc(var(--vx) + var(--vw) * 0.024);
+      width: clamp(52px, calc(var(--vw) * 0.16), 90px);
+      height: clamp(24px, calc(var(--vh) * 0.18), 34px);
+      font-size: 10px;
+    }
   }
   
   .error-actions {
@@ -179,7 +205,7 @@
     background: #0071e3;
     color: #fff;
     border: none;
-    border-radius: 6px;
+    border-radius: 999px;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
@@ -194,9 +220,9 @@
 
 <!-- Shaka Player Video Container -->
 <div class="shaka-video-container">
-  <video playsinline preload="metadata" poster="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjIeTaV24-t90fj17c4KfYwCqGH1Svk_KdtCWFH7VHQaMXYdFjDXkAaEP5l-Qv3SvVqSiPaia24eNadbELREAn-DFSKfD_Hm89ShmZvy6jtY-Kmf2jme1HKq0Co-X-HOIrorlBJiXNXKZp7Agh6LYTxoGH802ovbBge8FLyNW1AR_CPpjbPVAxbfnuGeCll/s512/Yaki%20TV%20lime%20-%20ccff00%20(1).png"></video>
+  <video playsinline preload="metadata" poster="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj34lbmG4htVhEIPPbKOAhsNzBhjOIfmbjmwWcb_qDsWVGe2Mn0ylHhonjcLgYIMSHkNgCHZy1LhcafTUQsTvDoKmQwN-RLsNQtGBkyhNlQmdT6OZe2HHFm9njsNBHdOiBfMKDzgm7cHr6pbN8xtO-jYReGhEobBTN_7pzmX4ELMzyvxyTlfdiXjo9_OG1S/s512/Yaki%20TV%20Banner.png"></video>
 
-<div id="overlay-text">Yaki TV</div>
+<div id="overlay-text">For Cricket &amp; Football, search "Yaki TV" on Google</div>
 
 
 <div id="subtle-loader" style="position:absolute; inset:0; background:rgba(0,0,0,0.5); display:none; flex-direction:column; align-items:center; justify-content:center; z-index:25; color:#fff; font-family:sans-serif; gap:12px;">
@@ -206,25 +232,23 @@
 <style> @keyframes spin { to { transform: rotate(360deg); } }</style>
   
 <div id="status-overlay">
-  <h2 id="status-title">Playback Error</h2>
+  <h2 id="status-title">Retry or change Server</h2>
   <p id="status-msg">The stream has encountered an issue.</p>
   <div class="error-actions">
     <button id="btn-refresh" class="error-btn">Retry</button>
   </div>
 </div>
 
-<div id="live-indicator" title="Click to sync back to live edge">
-  <div class="dot"></div>
-  <span>LIVE</span>
+<div id="live-indicator" title="Sync to live">
+  <span>Yaki TV</span>
 </div>
 
 <div id="click-overlay">
     <div class="play-btn">
-    <svg width="24" height="26" viewBox="0 0 24 28" fill="#000000" style="margin-left: 4px;">
+    <svg width="24" height="26" viewBox="0 0 24 28" fill="#ffffff" style="margin-left: 4px;">
       <path d="M23 12.3L3.1 0.4c-1-.6-2.2.2-2.2 1.4v23.7c0 1.2 1.3 2 2.2 1.4L23 15.1c.8-.5.8-1.8 0-2.8z"/>
     </svg>
   </div>  
-  <div class="play-text">CLICK TO PLAY</div>
 </div>
 
 
@@ -691,9 +715,47 @@ else if (stream.type === "hls") {
 }
 }
 
+// Letterbox Frame Lock for Overlays
+  const syncOverlaysToVideoFrame = () => {
+    const cw = container.clientWidth;
+    const ch = container.clientHeight;
+    if (!cw || !ch) return;
+
+    const ratio = (video.videoWidth && video.videoHeight)
+      ? (video.videoWidth / video.videoHeight)
+      : (16 / 9);
+
+    let vw, vh, vx, vy;
+    if (cw / ch > ratio) {
+      vh = ch;
+      vw = ch * ratio;
+      vx = (cw - vw) / 2;
+      vy = 0;
+    } else {
+      vw = cw;
+      vh = cw / ratio;
+      vx = 0;
+      vy = (ch - vh) / 2;
+    }
+
+    container.style.setProperty('--vx', `${vx}px`);
+    container.style.setProperty('--vy', `${vy}px`);
+    container.style.setProperty('--vw', `${vw}px`);
+    container.style.setProperty('--vh', `${vh}px`);
+  };
+
+  syncOverlaysToVideoFrame();
+  video.addEventListener('loadedmetadata', syncOverlaysToVideoFrame);
+  video.addEventListener('resize', syncOverlaysToVideoFrame);
+  window.addEventListener('resize', syncOverlaysToVideoFrame);
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncOverlaysToVideoFrame).observe(container);
+  }
+
 // Live Edge Sync Action Listener
   const liveIndicator = document.getElementById('live-indicator');
   if (liveIndicator) {
+
     liveIndicator.addEventListener('click', () => {
       try {
         if (player && player.isLive()) {
@@ -703,6 +765,11 @@ else if (stream.type === "hls") {
         }
         video.play().catch(() => {});
 
+        const label = liveIndicator.querySelector('span');
+        if (label) {
+          label.textContent = 'Synced ✓';
+          setTimeout(() => { label.textContent = 'Yaki TV'; }, 1000);
+        }
       } catch (e) { console.warn("Live sync catch trigger:", e); }
     });
   }
@@ -714,18 +781,7 @@ else if (stream.type === "hls") {
     setInterval(() => {
     if (!video) return;
 
-    // Check Live Stream Synchronization Delays
-    try {
-    const isHlsLive = !player && video.duration === Infinity;
-      if ((player && player.isLive()) || isHlsLive) {
-        liveIndicator.classList.add('visible');
-        const edge = player ? player.seekRange().end : (video.seekable.length ? video.seekable.end(video.seekable.length - 1) : video.currentTime);
-        const driftDistance = edge - video.currentTime;
-        liveIndicator.classList.toggle('behind', driftDistance > 15);
-      } else {
-        liveIndicator.classList.remove('visible');
-      }
-    } catch (err) { /* Silent ignore if seekRange isn't ready */ }
+    
 
     // Check For Stalled Playback Frames
     if (video.paused || video.ended || video.readyState < 3) {
