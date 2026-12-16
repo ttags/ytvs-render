@@ -147,8 +147,8 @@
   /* Top-Right Brand Badge (locked to rendered 16:9 video frame) */
   #live-indicator {
     position: absolute;
-    top: calc(var(--vy) + var(--vh) * 0.042);
-    right: calc(var(--vx) + var(--vw) * 0.016);
+    top: calc(var(--vy) + var(--vh) * 0.052);
+    right: calc(var(--vx) + var(--vw) * 0.024);
     width: clamp(64px, calc(var(--vw) * 0.145), 260px);
     height: clamp(22px, calc(var(--vh) * 0.065), 62px);
     box-sizing: border-box;
@@ -159,8 +159,8 @@
     justify-content: center;
     white-space: nowrap;
     overflow: hidden;
-    background: linear-gradient(180deg, rgba(229, 2, 20, 0.94) 0%, rgba(185, 0, 15, 0.94) 100%);
-    border-radius: 3px;
+    background: #e50214;
+    border-radius: 0;
     cursor: pointer;
     font-family: system-ui, -apple-system, sans-serif;
     font-size: clamp(11px, calc(var(--vh) * 0.036), 17px);
@@ -181,8 +181,8 @@
       display: none;
     }
     #live-indicator {
-      top: calc(var(--vy) + var(--vh) * 0.05);
-      right: calc(var(--vx) + var(--vw) * 0.016);
+      top: calc(var(--vy) + var(--vh) * 0.06);
+      right: calc(var(--vx) + var(--vw) * 0.024);
       width: clamp(52px, calc(var(--vw) * 0.16), 90px);
       height: clamp(18px, calc(var(--vh) * 0.13), 24px);
       font-size: 10px;
