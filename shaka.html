@@ -164,6 +164,16 @@
     transform: scale(0.94);
   }
 
+  /* Laptop & Desktop sizing (mobile unchanged) */
+  @media (min-width: 768px) and (min-height: 440px) {
+    #live-indicator {
+      top: calc(var(--vy) + var(--vh) * 0.045);
+      width: clamp(92px, calc(var(--vw) * 0.085), 140px);
+      height: clamp(36px, calc(var(--vh) * 0.052), 46px);
+      font-size: clamp(14px, calc(var(--vh) * 0.025), 20px);
+    }
+  }
+
   /* Compact sizing when wrapper shrinks video to 155px for Live Chat */
   @media (max-height: 200px) {
     #overlay-text {
