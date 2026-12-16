@@ -149,10 +149,10 @@
     position: absolute;
     top: calc(var(--vy) + var(--vh) * 0.052);
     right: calc(var(--vx) + var(--vw) * 0.024);
-    width: clamp(64px, calc(var(--vw) * 0.145), 260px);
-    height: clamp(22px, calc(var(--vh) * 0.065), 62px);
+    width: clamp(72px, calc(var(--vw) * 0.145), 260px);
+    height: clamp(24px, calc(var(--vh) * 0.065), 62px);
     box-sizing: border-box;
-    padding: 0 8px;
+    padding: 0 6px;
     z-index: 15;
     display: flex;
     align-items: center;
@@ -163,10 +163,11 @@
     border-radius: 0;
     cursor: pointer;
     font-family: system-ui, -apple-system, sans-serif;
-    font-size: clamp(11px, calc(var(--vh) * 0.036), 17px);
-    font-weight: 800;
+    font-size: clamp(12px, calc(var(--vh) * 0.042), 26px);
+    font-weight: 900;
+    text-transform: uppercase;
     color: #ffffff;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.5px;
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
     user-select: none;
     transition: transform 0.12s ease, opacity 0.2s ease;
